@@ -6,31 +6,31 @@
 	<dict>
 		<key>Headers/TrustlessSDK-Swift.h</key>
 		<data>
-		j47MzKDGDez1AGI8SVZY+IvJ8fk=
+		HngckEGsSrsFnhm9C7Ob3NJ3pFo=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		8feMp/GzSNMblqspy/acA0e4fmg=
+		Wyhl2HjmmbiwZIdnRTgHPuWm6hg=
 		</data>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		gfpdq4iDODbZ1Epimc+LR197tEk=
+		blQOFbqcaaoQuzWMMvjV0QH7qdk=
 		</data>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		ITWdM3BMGrak9nUY9LG92I/Pu/4=
+		xyk6IuQU7huZrtyjoeS5dpGtA4U=
 		</data>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		ze5tWk7YcE/X4VC2BFE0qqYQx7c=
+		pW9uLE9Rpk6rXU8AOU7iYaw2ulw=
 		</data>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		ITWdM3BMGrak9nUY9LG92I/Pu/4=
+		xyk6IuQU7huZrtyjoeS5dpGtA4U=
 		</data>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<data>
-		MYLsuz2i/UUVNT8NNGHuMEJCirs=
+		k6rtANgj8m1TUUZko9YFpw7b824=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -43,42 +43,42 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			HzwtzNGnoM5GZkvq9QecoGtp6JZn8Xgdwf/VuwqoNN0=
+			xNF70ocgix+b6ciEunnq+mvHtuzh1tq9IN5oaVSL7H0=
 			</data>
 		</dict>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Q2HELKGBA8mvCHKTpyVTRIgMBhdaXTHfxWpPEOyFzYY=
+			7ljuxHWHYKvXoYGeDqc7vaC2q4mKxSXnmldaLd0Ou9A=
 			</data>
 		</dict>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Hdmq1t+JGZe0ReMnf5gQ5Bvzo7InPteOKLBsp593I3M=
+			+5hezynZ/N6bqK/CtJDzLnIhCjwo+1JHXdhfdq76lvE=
 			</data>
 		</dict>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			d6gzPiAqR/kBfSOF0QgbIOwYKIEoTutJBSQpjmOE868=
+			V/9gTY/5WtwgOawWBkCJI2y1PANi3j6uI+o+oTgOMC8=
 			</data>
 		</dict>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Hdmq1t+JGZe0ReMnf5gQ5Bvzo7InPteOKLBsp593I3M=
+			+5hezynZ/N6bqK/CtJDzLnIhCjwo+1JHXdhfdq76lvE=
 			</data>
 		</dict>
 		<key>Modules/TrustlessSDK.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0CZA5fPmSpYAoXlsU7fBT6LfvLtrndk44abipMa2s0A=
+			iWRnB5DsAuSHdZNJYHIwL0UZSVftQmloUoHjAc+IMA0=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

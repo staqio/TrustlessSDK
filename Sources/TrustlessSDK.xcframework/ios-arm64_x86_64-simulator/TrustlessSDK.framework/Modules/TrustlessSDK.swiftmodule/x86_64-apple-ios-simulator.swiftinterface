@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
 // swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name TrustlessSDK
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
 import Combine
 import CommonCrypto
 import CryptoKit
@@ -207,6 +207,17 @@ public struct UpdatePasswordParams {
   public init(currentPassword: Swift::String, password: Swift::String)
   public func encode(to encoder: any Swift::Encoder) throws
 }
+extension TrustlessSDK::UpdatePasswordParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct CurrencyExchangeResponse : Swift::Codable {
   public let exchangeRate: Foundation::Decimal
   public let exchangedAmount: Foundation::Decimal
@@ -339,6 +350,17 @@ public struct CardHiddenData : Swift::Codable {
   public init(token: Swift::String, pan: Swift::String, cvv: Swift::String? = nil)
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+}
+extension TrustlessSDK::CardHiddenData : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
 }
 public struct CreateCliQAliasParams {
   public init(type: TrustlessSDK::CliQAliasValueType, value: Swift::String)
@@ -576,6 +598,17 @@ public struct CreateUserParams {
   public init(email: Swift::String, username: Swift::String, password: Swift::String, firstName: Swift::String? = nil, lastName: Swift::String? = nil, phoneNumber: Swift::String? = nil)
   public func encode(to encoder: any Swift::Encoder) throws
 }
+extension TrustlessSDK::CreateUserParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public protocol CliQProvider {
   func getAliases(completion: @escaping TrustlessSDK::ResultCallback<[TrustlessSDK::CliQAlias]>) -> TrustlessSDK::CancelCallback
   func getAliases() async throws -> [TrustlessSDK::CliQAlias]
@@ -624,6 +657,17 @@ public struct MultiCurrencyCard : Swift::Codable {
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
 }
+extension TrustlessSDK::MultiCurrencyCard : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct AccountTopUpResponse : Swift::Decodable {
   public var order: TrustlessSDK::AccountTopUpStatus.TrustlessSDK::TopUpOrder
   public var authentication: TrustlessSDK::AccountTopUpResponse.TrustlessSDK::TopUpAuthentication?
@@ -648,22 +692,60 @@ public struct PaymentOrderSupplier : Swift::Codable {
   public init(from decoder: any Swift::Decoder) throws
 }
 public struct TrustlessConfig {
-  public init(clientKeys: TrustlessSDK::ClientKeys, certificate: TrustlessSDK::ClientCertificate? = nil, networkConfig: TrustlessSDK::TrustlessNetworkConfig, localAuthConfig: TrustlessSDK::TrustlessLocalAuthConfig = .init(), secureStorageConfig: TrustlessSDK::TrustlessSecureStorageConfig? = nil, debugConfig: TrustlessSDK::TrustlessDebugConfig = .init(), globalHeaders: [Swift::String : Swift::String] = [:])
+  public init(clientKeys: TrustlessSDK::ClientKeys, certificate: TrustlessSDK::ClientCertificate? = nil, networkConfig: TrustlessSDK::TrustlessNetworkConfig, cardPinEncryption: TrustlessSDK::TrustlessCardPinEncryption, sessionProtection: TrustlessSDK::TrustlessSessionProtection, secureStorageConfig: TrustlessSDK::TrustlessSecureStorageConfig? = nil, debugConfig: TrustlessSDK::TrustlessDebugConfig = .init(), globalHeaders: [Swift::String : Swift::String] = [:])
+}
+public enum TrustlessCardPinEncryption {
+  case rsaOAEPSHA256
+  case legacyRSAOAEPSHA1
+  public static func == (a: TrustlessSDK::TrustlessCardPinEncryption, b: TrustlessSDK::TrustlessCardPinEncryption) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum TrustlessSessionProtection : Swift::Equatable, Swift::Sendable {
+  case biometricBinding
+  case standard
+  public static func == (a: TrustlessSDK::TrustlessSessionProtection, b: TrustlessSDK::TrustlessSessionProtection) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
 }
 public struct TrustlessSecureStorageConfig {
   public let namespace: Swift::String
   public init(namespace: Swift::String) throws
 }
 public struct TrustlessNetworkConfig {
-  public init(baseUrl: Foundation::URL, appTokenScope: Swift::String = "identity kyc verification", userTokenScope: Swift::String = "identity kyc accounts cards transfers cliq cardpay simulation")
+  public init(baseUrl: Foundation::URL, pinning: TrustlessSDK::TrustlessPinning, appTokenScope: Swift::String = "identity kyc verification", userTokenScope: Swift::String = "identity kyc accounts cards transfers cliq cardpay simulation")
 }
-public struct TrustlessLocalAuthConfig {
-  public init(localAuthInterval: Foundation::TimeInterval = 30, biometryRequestReason: Swift::String = "Authenticate with biometry to continue.")
+public enum TrustlessPinning {
+  case pinned(TrustlessSDK::TrustlessPublicKeyPins)
+  case unpinned
+}
+public struct TrustlessPublicKeyPins {
+  public init(_ hashes: Swift::Set<Swift::String>) throws
+}
+public enum TrustlessPublicKeyPinsError : Swift::Error, Swift::Equatable {
+  case invalidHash(Swift::String)
+  case missingBackupPin
+  public static func == (a: TrustlessSDK::TrustlessPublicKeyPinsError, b: TrustlessSDK::TrustlessPublicKeyPinsError) -> Swift::Bool
 }
 public struct TrustlessDebugConfig {
   public let accessTokenExpiresIn: Foundation::TimeInterval?
   public let refreshTokenExpiresIn: Foundation::TimeInterval?
   public init(accessTokenExpiresIn: Foundation::TimeInterval? = nil, refreshTokenExpiresIn: Foundation::TimeInterval? = nil)
+}
+extension TrustlessSDK::TrustlessConfig : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
 }
 public struct UserPreferences : Swift::Decodable {
   public let notificationsEnabled: Swift::Bool
@@ -701,6 +783,28 @@ public struct LocalKYCUpgradeResponse : Swift::Decodable {
   public let otp: Swift::String
   public init(from decoder: any Swift::Decoder) throws
 }
+extension TrustlessSDK::LocalRequestResponse : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
+extension TrustlessSDK::LocalKYCUpgradeResponse : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct TrustlessFile {
   public var data: Foundation::Data {
     get
@@ -717,6 +821,17 @@ extension TrustlessSDK::TrustlessFile : Swift::Equatable {
 }
 public struct ClientCertificate {
   public init(data: Foundation::Data, password: Swift::String = "")
+}
+extension TrustlessSDK::ClientCertificate : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
 }
 public struct GetExchangeRateParams : Swift::Encodable {
   public init(fromCurrencyCode: Swift::String, toCurrencyCode: Swift::String, fromCurrencyAmount: Foundation::Decimal, customerAccount: Swift::String? = nil, type: Swift::String = "DEBIT")
@@ -885,6 +1000,8 @@ public let TrustlessSDK: TrustlessSDK::TrustlessSDKFramework
   final public var secureStorage: any TrustlessSDK::SecureStorage {
     get
   }
+  final public let appPasscode: any TrustlessSDK::AppPasscode
+  final public let biometricSession: any TrustlessSDK::BiometricSession
   final public func initialize(with config: TrustlessSDK::TrustlessConfig)
   final public func deinitialize()
   final public func setDelegate(_ delegate: any TrustlessSDK::TrustlessDelegate)
@@ -901,6 +1018,17 @@ public struct GetCardsParams : Swift::Encodable {
 public struct ClientKeys {
   public init(clientId: Swift::String, clientSecret: Swift::String? = nil)
 }
+extension TrustlessSDK::ClientKeys : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct RequestMobileNumberChangeParams {
   public let phoneNumber: Swift::String
   public let locale: TrustlessSDK::TrustlessLocale
@@ -912,6 +1040,17 @@ public struct ConfirmMobileNumberChangeParams {
   public let otp: Swift::String
   public init(phoneNumber: Swift::String, otp: Swift::String)
   public func encode(to encoder: any Swift::Encoder) throws
+}
+extension TrustlessSDK::ConfirmMobileNumberChangeParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
 }
 public protocol VerificationProvider {
   func generateOTP(params: TrustlessSDK::GenerateOTPParams, options: TrustlessSDK::RequestOptions) async throws -> Swift::String
@@ -947,51 +1086,51 @@ public enum PaginatorError : Swift::Error {
     get
   }
 }
-@_hasMissingDesignatedInitializers public class Paginator<Element> : Combine::ObservableObject where Element : Swift::Decodable {
-  final public let pageSize: Swift::Int
-  public var pageNumber: Swift::Int {
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor public class Paginator<Element> : Combine::ObservableObject where Element : Swift::Decodable {
+  @_Concurrency::MainActor final public let pageSize: Swift::Int
+  @_Concurrency::MainActor public var pageNumber: Swift::Int {
     get
   }
-  public var totalPages: Swift::Int? {
+  @_Concurrency::MainActor public var totalPages: Swift::Int? {
     get
   }
-  @Combine::Published<TrustlessSDK::RequestStatus> @_projectedValueProperty($requestStatus) public var requestStatus: TrustlessSDK::RequestStatus {
+  @Combine::Published<TrustlessSDK::RequestStatus> @_projectedValueProperty($requestStatus) @_Concurrency::MainActor public var requestStatus: TrustlessSDK::RequestStatus {
     get
   }
-  public var $requestStatus: Combine::Published<TrustlessSDK::RequestStatus>.Combine::Publisher {
+  @_Concurrency::MainActor public var $requestStatus: Combine::Published<TrustlessSDK::RequestStatus>.Combine::Publisher {
     get
   }
-  @Combine::Published<[Element]> @_projectedValueProperty($results) public var results: [Element] {
+  @Combine::Published<[Element]> @_projectedValueProperty($results) @_Concurrency::MainActor public var results: [Element] {
     get
   }
-  public var $results: Combine::Published<[Element]>.Combine::Publisher {
+  @_Concurrency::MainActor public var $results: Combine::Published<[Element]>.Combine::Publisher {
     get
   }
-  @objc deinit
-  public func fetch(refresh: Swift::Bool = false) async throws -> [Element]
-  public func cancel()
+  @_Concurrency::MainActor public func fetch(refresh: Swift::Bool = false) async throws -> [Element]
+  @_Concurrency::MainActor public func cancel()
   public typealias ObjectWillChangePublisher = Combine::ObservableObjectPublisher
+  @objc deinit
 }
 extension TrustlessSDK::Paginator {
-  public var reachedLastPage: Swift::Bool {
+  @_Concurrency::MainActor public var reachedLastPage: Swift::Bool {
     get
   }
-  public var isLoading: Swift::Bool {
+  @_Concurrency::MainActor public var isLoading: Swift::Bool {
     get
   }
-  public var isLoadingMore: Swift::Bool {
+  @_Concurrency::MainActor public var isLoadingMore: Swift::Bool {
     get
   }
-  public var isRefreshing: Swift::Bool {
+  @_Concurrency::MainActor public var isRefreshing: Swift::Bool {
     get
   }
-  public var isFirstLoaded: Swift::Bool {
+  @_Concurrency::MainActor public var isFirstLoaded: Swift::Bool {
     get
   }
-  public var isAllLoaded: Swift::Bool {
+  @_Concurrency::MainActor public var isAllLoaded: Swift::Bool {
     get
   }
-  public var error: TrustlessSDK::TrustlessError? {
+  @_Concurrency::MainActor public var error: TrustlessSDK::TrustlessError? {
     get
   }
 }
@@ -1037,10 +1176,8 @@ extension TrustlessSDK::NusukWithdrawRequestParam {
   @objc deinit
 }
 public protocol AuthenticationProvider {
-  var isPasscodeEnabled: Swift::Bool { get }
-  var isBiometryEnabled: Swift::Bool { get }
-  var isLocalAuthEnabled: Swift::Bool { get }
   func refreshSession(forUsername username: Swift::String, options: TrustlessSDK::RequestOptions) async throws
+  func storedSessionBelongs(to username: Swift::String) -> Swift::Bool
   func login(username: Swift::String, password: Swift::String, options: TrustlessSDK::RequestOptions) async throws
   func login2FA(username: Swift::String, password: Swift::String, options: TrustlessSDK::RequestOptions) async throws
   func registerWith2FA(params: TrustlessSDK::Users2FAOTPParams, options: TrustlessSDK::RequestOptions) async throws
@@ -1048,13 +1185,6 @@ public protocol AuthenticationProvider {
   func completeLogin2FA(params: TrustlessSDK::CompleteLogin2FAParams, options: TrustlessSDK::RequestOptions) async throws
   func logout(options: TrustlessSDK::RequestOptions) async throws
   func registerUser(with params: TrustlessSDK::CreateUserParams, options: TrustlessSDK::RequestOptions) async throws -> TrustlessSDK::RegisteredUser
-  func getAppPassCode() -> Swift::String?
-  func getLocalAuthType() -> TrustlessSDK::LocalAuthType
-  func saveBiometryAuth(isEnabled: Swift::Bool) async throws
-  func savePasscodeAuth(code: Swift::String)
-  func canEvaluateBiometryAuth() -> TrustlessSDK::BiometryLocalAuthError?
-  func evaluateBiometryAuth(reason: Swift::String) async throws
-  func removeLocalAuth()
   func sendEnable2FARequest(params: TrustlessSDK::Users2FAOTPParams, options: TrustlessSDK::RequestOptions) async throws
   func confirmEnable2FARequest(params: TrustlessSDK::Users2FAParams, options: TrustlessSDK::RequestOptions) async throws
   func confirmEnable2FARequest(phone: Swift::String, otp: Swift::String, options: TrustlessSDK::RequestOptions) async throws
@@ -1249,6 +1379,101 @@ public struct CardTransaction : Swift::Codable {
   public init(id: Swift::String, type: Swift::String, status: Swift::String, date: Swift::String, description: Swift::String, transactionCurrency: Swift::String, transactionCurrencySymbol: Swift::String, transactionAmount: Foundation::Decimal, cardCurrencyISO: Swift::String, cardCurrency: Swift::String? = nil, cardCurrencyAmount: Foundation::Decimal, fees: Foundation::Decimal, availableBalance: Foundation::Decimal, postedAmount: Foundation::Decimal, blockedAmount: Foundation::Decimal, pendingAmount: Foundation::Decimal, note: Swift::String, debitCreditIndicator: Swift::String, mcc: Swift::String? = nil, merchantName: Swift::String? = nil, merchantCity: Swift::String? = nil, merchantCountry: Swift::String? = nil)
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+}
+public enum AppPasscodeState : Swift::Equatable, Swift::Sendable {
+  case absent
+  case present
+  case lost
+  public static func == (a: TrustlessSDK::AppPasscodeState, b: TrustlessSDK::AppPasscodeState) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum AppPasscodeVerification : Swift::Equatable, Swift::Sendable {
+  case match
+  case mismatch(remainingAttempts: Swift::Int)
+  case exhausted
+  case invalidInput
+  case absent
+  case corrupt
+  case unavailable
+  case failed
+  case notInitialized
+  public static func == (a: TrustlessSDK::AppPasscodeVerification, b: TrustlessSDK::AppPasscodeVerification) -> Swift::Bool
+}
+public enum AppPasscodeError : Swift::Error, Swift::Equatable, Swift::Sendable {
+  case invalidInput
+  case unavailable
+  case failed
+  case notInitialized
+  case noSession
+  public static func == (a: TrustlessSDK::AppPasscodeError, b: TrustlessSDK::AppPasscodeError) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+extension TrustlessSDK::AppPasscodeError : Foundation::LocalizedError {
+  public var errorDescription: Swift::String? {
+    get
+  }
+}
+public protocol AppPasscode : Swift::Sendable {
+  func state() async throws -> TrustlessSDK::AppPasscodeState
+  func setUp(_ passcode: Swift::String) async throws
+  func verify(_ passcode: Swift::String) async -> TrustlessSDK::AppPasscodeVerification
+  func remove() async throws
+}
+public enum BiometricSessionState : Swift::Equatable, Swift::Sendable {
+  case notBound
+  case locked
+  case unlocked
+  case bindingLost
+  public static func == (a: TrustlessSDK::BiometricSessionState, b: TrustlessSDK::BiometricSessionState) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum BiometricChoice : Swift::Equatable, Swift::Sendable {
+  case off
+  case on
+  case confirmationRequired
+  public static func == (a: TrustlessSDK::BiometricChoice, b: TrustlessSDK::BiometricChoice) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum BiometricSessionError : Swift::Error, Swift::Equatable, Swift::Sendable {
+  case notAvailable
+  case noSession
+  case notBound
+  case locked
+  case bindingLost
+  case authenticationFailed
+  case authenticationCanceled
+  case unavailable
+  case failed
+  public static func == (a: TrustlessSDK::BiometricSessionError, b: TrustlessSDK::BiometricSessionError) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+extension TrustlessSDK::BiometricSessionError : Foundation::LocalizedError {
+  public var errorDescription: Swift::String? {
+    get
+  }
+}
+public protocol BiometricSession : Swift::Sendable {
+  func state() async throws -> TrustlessSDK::BiometricSessionState
+  func choice() async throws -> TrustlessSDK::BiometricChoice
+  func recordEarlierChoice(isOn: Swift::Bool) async throws
+  func bind() async throws
+  func unlock(context: LocalAuthentication::LAContext) async throws
+  func unbind() async throws
 }
 public enum SecureStorageAccessLevel : Swift::Equatable {
   case standard
@@ -1966,6 +2191,17 @@ public struct Card : Swift::Codable {
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
 }
+extension TrustlessSDK::Card : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct AccountCustomer : Swift::Codable {
   public var name: Swift::String?
   public var fullName: Swift::String?
@@ -2009,6 +2245,17 @@ public struct ConfirmPasswordResetParams {
   public init(email: Swift::String, code: Swift::String, newPassword: Swift::String)
   public func encode(to encoder: any Swift::Encoder) throws
 }
+extension TrustlessSDK::ConfirmPasswordResetParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct RequestCardPasswordResetParams {
   public let username: Swift::String
   public let nationalId: Swift::String
@@ -2017,12 +2264,34 @@ public struct RequestCardPasswordResetParams {
   public let locale: TrustlessSDK::TrustlessLocale
   public init(username: Swift::String, nationalId: Swift::String, cardNumber: Swift::String, pin: Swift::String, locale: TrustlessSDK::TrustlessLocale)
 }
+extension TrustlessSDK::RequestCardPasswordResetParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct RemindUsernameParams {
   public let nationalId: Swift::String
   public let cardNumber: Swift::String
   public let pin: Swift::String
   public let locale: TrustlessSDK::TrustlessLocale
   public init(nationalId: Swift::String, cardNumber: Swift::String, pin: Swift::String, locale: TrustlessSDK::TrustlessLocale)
+}
+extension TrustlessSDK::RemindUsernameParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
 }
 public struct ConfirmCardPasswordResetParams {
   public let username: Swift::String
@@ -2031,9 +2300,31 @@ public struct ConfirmCardPasswordResetParams {
   public init(username: Swift::String, otpCode: Swift::String, newPassword: Swift::String)
   public func encode(to encoder: any Swift::Encoder) throws
 }
+extension TrustlessSDK::ConfirmCardPasswordResetParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct VerifyOTPParams {
   public init(to: Swift::String, channel: TrustlessSDK::OTPChannel, code: Swift::String)
   public func encode(to encoder: any Swift::Encoder) throws
+}
+extension TrustlessSDK::VerifyOTPParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
 }
 public struct PaymentOrderMetaData : Swift::Codable {
   public var name: Swift::String
@@ -2113,6 +2404,17 @@ public struct CompleteLogin2FAParams {
   public let code: Swift::String
   public init(username: Swift::String, password: Swift::String, code: Swift::String)
   public func encode(to encoder: any Swift::Encoder) throws
+}
+extension TrustlessSDK::CompleteLogin2FAParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
 }
 public enum CardSpendingLimitPeriod : Swift::String, Swift::Codable, Swift::Sendable {
   case daily
@@ -2225,6 +2527,17 @@ public struct TopUpBrowserDetails : Swift::Encodable {
   public let timeZone: Swift::Int
   public init(secureChallengeWindowSize: TrustlessSDK::TopUpBrowserDetails.TrustlessSDK::SecureChallengeWindowSize = .fullScreen, colorDepth: Swift::Int = 30, javaEnabled: Swift::Bool = false, javaScriptEnabled: Swift::Bool = true, language: TrustlessSDK::TrustlessLanguage)
   public func encode(to encoder: any Swift::Encoder) throws
+}
+extension TrustlessSDK::AccountTopUpParams.TrustlessSDK::CardDetails : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
 }
 public struct KYCStatus : Swift::Codable {
   public enum KYCType : Swift::String, Swift::Codable {
@@ -2465,11 +2778,14 @@ public enum TrustlessError : Swift::Error {
   case timeout
   case notConnectedToInternet
   case networkConnectionLost
+  case cannotConnectToServer
   case canceled
   case unexpected
   case localAuthenticationRequired
-  case localAuthorizationFailed
+  case deviceLocked
+  case devicePasscodeNotSet
   case unavailableDeviceId
+  case encryptionFailed
 }
 extension TrustlessSDK::TrustlessError : Foundation::LocalizedError {
   public var errorDescription: Swift::String? {
@@ -2495,6 +2811,7 @@ public protocol NusukProvider {
   func confirmWithdrawalRequest(transferId: Swift::Int, otp: Swift::String, options: TrustlessSDK::RequestOptions) async throws -> TrustlessSDK::NusukWithdrawRequestResponse
   func exchangeNusukSession(params: TrustlessSDK::NusukSessionExchangeParams, options: TrustlessSDK::RequestOptions) async throws -> TrustlessSDK::NusukSessionExchangeResult
   func confirmNusukSessionExchange(params: TrustlessSDK::NusukSessionExchangeConfirmParams, options: TrustlessSDK::RequestOptions) async throws
+  func resendNusukSessionExchangeOTP(challengeId: Swift::String, options: TrustlessSDK::RequestOptions) async throws
 }
 extension TrustlessSDK::NusukProvider {
   public func sendKYCRequest(params: TrustlessSDK::NusukInternationalRequestParams, options: TrustlessSDK::RequestOptions, completion: @escaping TrustlessSDK::ResultCallback<Swift::Void>) -> TrustlessSDK::CancelCallback
@@ -2506,6 +2823,7 @@ extension TrustlessSDK::NusukProvider {
   public func confirmWithdrawalRequest(transferId: Swift::Int, otp: Swift::String, options: TrustlessSDK::RequestOptions, completion: @escaping TrustlessSDK::ResultCallback<TrustlessSDK::NusukWithdrawRequestResponse>) -> TrustlessSDK::CancelCallback
   public func exchangeNusukSession(params: TrustlessSDK::NusukSessionExchangeParams, options: TrustlessSDK::RequestOptions, completion: @escaping TrustlessSDK::ResultCallback<TrustlessSDK::NusukSessionExchangeResult>) -> TrustlessSDK::CancelCallback
   public func confirmNusukSessionExchange(params: TrustlessSDK::NusukSessionExchangeConfirmParams, options: TrustlessSDK::RequestOptions, completion: @escaping TrustlessSDK::ResultCallback<Swift::Void>) -> TrustlessSDK::CancelCallback
+  public func resendNusukSessionExchangeOTP(challengeId: Swift::String, options: TrustlessSDK::RequestOptions, completion: @escaping TrustlessSDK::ResultCallback<Swift::Void>) -> TrustlessSDK::CancelCallback
 }
 extension TrustlessSDK::NusukProvider {
   public func sendKYCRequest(params: TrustlessSDK::NusukInternationalRequestParams) async throws
@@ -2517,6 +2835,7 @@ extension TrustlessSDK::NusukProvider {
   public func confirmWithdrawalRequest(transferId: Swift::Int, otp: Swift::String) async throws -> TrustlessSDK::NusukWithdrawRequestResponse
   public func exchangeNusukSession(params: TrustlessSDK::NusukSessionExchangeParams) async throws -> TrustlessSDK::NusukSessionExchangeResult
   public func confirmNusukSessionExchange(params: TrustlessSDK::NusukSessionExchangeConfirmParams) async throws
+  public func resendNusukSessionExchangeOTP(challengeId: Swift::String) async throws
   public func sendKYCRequest(params: TrustlessSDK::NusukInternationalRequestParams, completion: @escaping TrustlessSDK::ResultCallback<Swift::Void>) -> TrustlessSDK::CancelCallback
   public func getTier1Wallet(completion: @escaping TrustlessSDK::ResultCallback<TrustlessSDK::Account?>) -> TrustlessSDK::CancelCallback
   public func sendLocalKYCRequest(params: TrustlessSDK::NusukLocalKYCRequestParams, completion: @escaping TrustlessSDK::ResultCallback<TrustlessSDK::LocalRequestResponse>) -> TrustlessSDK::CancelCallback
@@ -2526,6 +2845,7 @@ extension TrustlessSDK::NusukProvider {
   public func confirmWithdrawalRequest(transferId: Swift::Int, otp: Swift::String, completion: @escaping TrustlessSDK::ResultCallback<TrustlessSDK::NusukWithdrawRequestResponse>) -> TrustlessSDK::CancelCallback
   public func exchangeNusukSession(params: TrustlessSDK::NusukSessionExchangeParams, completion: @escaping TrustlessSDK::ResultCallback<TrustlessSDK::NusukSessionExchangeResult>) -> TrustlessSDK::CancelCallback
   public func confirmNusukSessionExchange(params: TrustlessSDK::NusukSessionExchangeConfirmParams, completion: @escaping TrustlessSDK::ResultCallback<Swift::Void>) -> TrustlessSDK::CancelCallback
+  public func resendNusukSessionExchangeOTP(challengeId: Swift::String, completion: @escaping TrustlessSDK::ResultCallback<Swift::Void>) -> TrustlessSDK::CancelCallback
 }
 public struct MCCCategory : Swift::Codable {
   public let categoryId: Swift::Int
@@ -2710,6 +3030,17 @@ public struct Users2FAParams {
   public init(username: Swift::String, password: Swift::String, phone: Swift::String, email: Swift::String? = nil, otp: Swift::String)
   public func encode(to encoder: any Swift::Encoder) throws
 }
+extension TrustlessSDK::Users2FAParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct SetBlockedMCCsParams {
   public init(cardToken: Swift::String, mcc: [Swift::String])
   public func encode(to encoder: any Swift::Encoder) throws
@@ -2748,43 +3079,42 @@ public struct CardCreditDetails : Swift::Encodable {
 }
 public protocol TrustlessDelegate : AnyObject {
   func didSessionInvalidated()
-  func didReceiveLocalAuthorizationChallenge(type: TrustlessSDK::LocalAuthChallengeType, completion: @escaping (Swift::Bool) -> Swift::Void)
 }
 extension TrustlessSDK::TrustlessDelegate {
   public func didSessionInvalidated()
-  public func didReceiveLocalAuthorizationChallenge(type: TrustlessSDK::LocalAuthChallengeType, completion: @escaping (Swift::Bool) -> Swift::Void)
-}
-public enum LocalAuthChallengeType {
-  case passcode(Swift::String)
-  case biometry
-}
-public enum LocalAuthType {
-  case none
-  case biometry(isEnabled: Swift::Bool)
-  case passcode(code: Swift::String)
-}
-public enum BiometryLocalAuthError : Swift::Error, Foundation::LocalizedError {
-  case biometryTypeNotSupported
-  case biometryNotAvailable
-  case biometryNotEnrolled
-  case biometryLockout
-  case failed
-  case canceled
-  case other(LocalAuthentication::LAError)
-  public var localizedDescription: Swift::String {
-    get
-  }
 }
 public struct NusukSessionExchangeParams {
   public let idToken: Swift::String
   public let username: Swift::String
   public init(idToken: Swift::String, username: Swift::String)
 }
+extension TrustlessSDK::NusukSessionExchangeParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
+}
 public struct NusukSessionExchangeConfirmParams {
   public let challengeId: Swift::String
   public let otp: Swift::String
   public let username: Swift::String
   public init(challengeId: Swift::String, otp: Swift::String, username: Swift::String)
+}
+extension TrustlessSDK::NusukSessionExchangeConfirmParams : Swift::CustomStringConvertible, Swift::CustomDebugStringConvertible, Swift::CustomReflectable {
+  public var description: Swift::String {
+    get
+  }
+  public var debugDescription: Swift::String {
+    get
+  }
+  public var customMirror: Swift::Mirror {
+    get
+  }
 }
 public enum NusukSessionExchangeResult {
   case sessionEstablished
@@ -2809,11 +3139,15 @@ extension TrustlessSDK::AccountApplePayTopUpParams : Swift::Encodable {}
 extension TrustlessSDK::SetCardMobileNumberParams : Swift::Encodable {}
 extension TrustlessSDK::CreateUserParams : Swift::Encodable {}
 extension TrustlessSDK::AddMultiCurrencyCardParams : Swift::Encodable {}
+extension TrustlessSDK::TrustlessCardPinEncryption : Swift::Equatable {}
+extension TrustlessSDK::TrustlessCardPinEncryption : Swift::Hashable {}
+extension TrustlessSDK::TrustlessSessionProtection : Swift::Hashable {}
 extension TrustlessSDK::SetCardStatusParams : Swift::Encodable {}
 extension TrustlessSDK::RequestMobileNumberChangeParams : Swift::Encodable {}
 extension TrustlessSDK::ConfirmMobileNumberChangeParams : Swift::Encodable {}
 extension TrustlessSDK::PaginatorError : Swift::Equatable {}
 extension TrustlessSDK::PaginatorError : Swift::Hashable {}
+extension TrustlessSDK::Paginator : Swift::Sendable {}
 extension TrustlessSDK::NusukWithdrawRequestParam : Swift::Encodable {}
 extension TrustlessSDK::SetCardLimitParams : Swift::Encodable {}
 extension TrustlessSDK::GenerateOTPParams : Swift::Encodable {}
@@ -2821,6 +3155,11 @@ extension TrustlessSDK::CliQAliasValueType : Swift::Equatable {}
 extension TrustlessSDK::CliQAliasValueType : Swift::Hashable {}
 extension TrustlessSDK::CliQAliasValueType : Swift::RawRepresentable {}
 extension TrustlessSDK::Users2FAOTPParams : Swift::Encodable {}
+extension TrustlessSDK::AppPasscodeState : Swift::Hashable {}
+extension TrustlessSDK::AppPasscodeError : Swift::Hashable {}
+extension TrustlessSDK::BiometricSessionState : Swift::Hashable {}
+extension TrustlessSDK::BiometricChoice : Swift::Hashable {}
+extension TrustlessSDK::BiometricSessionError : Swift::Hashable {}
 extension TrustlessSDK::SecureStorageAccessLevel : Swift::Hashable {}
 extension TrustlessSDK::CreateCliQTransferParams : Swift::Encodable {}
 extension TrustlessSDK::CreatePaymentRequestParams : Swift::Encodable {}
